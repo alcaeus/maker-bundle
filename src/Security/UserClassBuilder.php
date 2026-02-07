@@ -72,7 +72,8 @@ final class UserClassBuilder
         } else {
             // add normal property
             $manipulator->addProperty(
-                name: $userClassConfig->getIdentityPropertyName()
+                name: $userClassConfig->getIdentityPropertyName(),
+                isPrivate: true,
             );
 
             $manipulator->addGetter(
@@ -117,7 +118,8 @@ final class UserClassBuilder
                 defaultValue: new Node\Expr\Array_([], ['kind' => Node\Expr\Array_::KIND_SHORT]),
                 comments: [
                     '@var list<string> The user roles',
-                ]
+                ],
+                isPrivate: true,
             );
 
             $manipulator->addGetter(
@@ -218,7 +220,8 @@ final class UserClassBuilder
             // add normal property
             $manipulator->addProperty(
                 name: 'password',
-                comments: [$propertyDocs]
+                comments: [$propertyDocs],
+                isPrivate: true,
             );
 
             $manipulator->addGetter(

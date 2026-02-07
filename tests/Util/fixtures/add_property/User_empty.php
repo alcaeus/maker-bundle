@@ -4,5 +4,5 @@ namespace App\Entity;
 
 class User
 {
-    private $fooProp;
+    public $fooProp;
 }

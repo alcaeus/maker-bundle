@@ -29,13 +29,13 @@ class ClassSourceManipulatorTest extends TestCase
     /**
      * @dataProvider getAddPropertyTests
      */
-    public function testAddProperty(string $sourceFilename, $propertyName, array $commentLines, $expectedSourceFilename): void
+    public function testAddProperty(string $sourceFilename, $propertyName, array $commentLines, $expectedSourceFilename, $isPrivate = false): void
     {
         $source = file_get_contents(__DIR__.'/fixtures/source/'.$sourceFilename);
         $expectedSource = file_get_contents(__DIR__.'/fixtures/add_property/'.$expectedSourceFilename);
 
         $manipulator = new ClassSourceManipulator($source);
-        $manipulator->addProperty(name: $propertyName, comments: $commentLines);
+        $manipulator->addProperty(name: $propertyName, comments: $commentLines, isPrivate: $isPrivate);
 
         $this->assertSame($expectedSource, $manipulator->getSourceCode());
     }
@@ -47,6 +47,14 @@ class ClassSourceManipulatorTest extends TestCase
             'fooProp',
             [],
             'User_simple.php',
+        ];
+
+        yield 'private_property_add' => [
+            'User_empty.php',
+            'fooProp',
+            [],
+            'User_private_property.php',
+            true,
         ];
 
         yield 'with_no_properties_and_comment' => [

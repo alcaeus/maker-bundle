@@ -21,7 +21,7 @@ class GeneratedEntityTest extends KernelTestCase
 
         $user = new User();
         {% for field, value in data %}
-        $user->set{{ field|title }}('{{ value }}');
+        $user->{{ field }} = '{{ value }}';
         {% endfor %}
         $em->persist($user);
         $em->flush();
@@ -29,6 +29,6 @@ class GeneratedEntityTest extends KernelTestCase
         $actualUser = $em->getRepository(User::class)
             ->findAll();
 
-        $this->assertcount(1, $actualUser);
+        $this->assertCount(1, $actualUser);
     }
 }

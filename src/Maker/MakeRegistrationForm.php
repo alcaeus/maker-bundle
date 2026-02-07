@@ -405,7 +405,8 @@ final class MakeRegistrationForm extends AbstractMaker
                 name: 'isVerified',
                 defaultValue: false,
                 attributes: [$userManipulator->buildAttributeNode(attributeClass: Column::class, options: [], attributePrefix: 'ORM')],
-                propertyType: 'bool'
+                propertyType: 'bool',
+                isPrivate: true,
             );
             $userManipulator->addAccessorMethod('isVerified', 'isVerified', 'bool', false);
             $userManipulator->addSetter('isVerified', 'bool', false);

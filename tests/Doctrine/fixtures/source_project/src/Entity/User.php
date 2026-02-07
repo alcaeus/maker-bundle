@@ -18,16 +18,16 @@ class User
      * @var Collection<int, UserAvatar>
      */
     #[ORM\OneToMany(targetEntity: UserAvatar::class, mappedBy: 'user')]
-    private Collection $avatars;
+    public Collection $avatars;
 
     #[ORM\OneToOne(mappedBy: 'user')]
-    private ?UserProfile $userProfile = null;
+    public ?UserProfile $userProfile = null;
 
     /**
      * @var Collection<int, Tag>
      */
     #[ORM\ManyToMany(targetEntity: Tag::class)]
-    private Collection $tags;
+    public Collection $tags;
 
     public function __construct()
     {
@@ -43,10 +43,5 @@ class User
     public function customMethod()
     {
         return '';
-    }
-
-    public function setUserProfile(?UserProfile $userProfile)
-    {
-        $this->userProfile = $userProfile;
     }
 }

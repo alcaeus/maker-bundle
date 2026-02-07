@@ -13,22 +13,10 @@ class User
     private ?int $id = null;
 
     #[ORM\Column(nullable: true)]
-    private ?\DateTime $createdAt = null;
+    public ?\DateTime $createdAt = null;
 
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getCreatedAt(): ?\DateTime
-    {
-        return $this->createdAt;
-    }
-
-    public function setCreatedAt(?\DateTime $createdAt): static
-    {
-        $this->createdAt = $createdAt;
-
-        return $this;
     }
 }

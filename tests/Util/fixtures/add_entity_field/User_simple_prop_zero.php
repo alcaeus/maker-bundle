@@ -14,22 +14,10 @@ class User
     private ?int $id = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 6, scale: 0)]
-    private ?string $decimal = null;
+    public ?string $decimal = null;
 
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getDecimal(): ?string
-    {
-        return $this->decimal;
-    }
-
-    public function setDecimal(string $decimal): static
-    {
-        $this->decimal = $decimal;
-
-        return $this;
     }
 }

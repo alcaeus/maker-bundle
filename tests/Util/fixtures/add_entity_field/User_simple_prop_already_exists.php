@@ -30,11 +30,4 @@ class User
         // some custom comment
         return $this->firstName;
     }
-
-    public function setFirstName(string $firstName): static
-    {
-        $this->firstName = $firstName;
-
-        return $this;
-    }
 }

@@ -13,22 +13,10 @@ class User
     private ?int $id = null;
 
     #[ORM\Column(type: 'object')]
-    private ?object $someObject = null;
+    public ?object $someObject = null;
 
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getSomeObject(): ?object
-    {
-        return $this->someObject;
-    }
-
-    public function setSomeObject(object $someObject): static
-    {
-        $this->someObject = $someObject;
-
-        return $this;
     }
 }

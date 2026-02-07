@@ -142,22 +142,21 @@ final class ClassSourceManipulator
             defaultValue: $defaultValue,
             attributes: $attributes,
             comments: $mapping->comments,
-            propertyType: $propertyType
+            propertyType: $propertyType,
+            isPrivate: $mapping->id ?? false,
         );
 
-        $this->addGetter(
-            $mapping->propertyName,
-            $typeHint,
-            // getter methods always have nullable return values
-            // because even though these are required in the db, they may not be set yet
-            // unless there is a default value
-            null === $defaultValue && 'mixed' !== $propertyType,
-            $commentLines
-        );
-
-        // don't generate setters for id fields
-        if (!($mapping->id ?? false)) {
-            $this->addSetter($mapping->propertyName, $typeHint, $nullable && 'mixed' !== $propertyType);
+        // Generate getter for identifiers as the property is private by default
+        if ($mapping->id ?? false) {
+            $this->addGetter(
+                $mapping->propertyName,
+                $typeHint,
+                // getter methods always have nullable return values
+                // because even though these are required in the db, they may not be set yet
+                // unless there is a default value
+                null === $defaultValue && 'mixed' !== $propertyType,
+                $commentLines
+            );
         }
     }
 
@@ -199,9 +198,6 @@ final class ClassSourceManipulator
                 ))
             );
         }
-
-        $this->addGetter($propertyName, $typeHint, false);
-        $this->addSetter($propertyName, $typeHint, false);
     }
 
     public function addManyToOneRelation(RelationManyToOne $manyToOne): void
@@ -378,14 +374,16 @@ final class ClassSourceManipulator
     /**
      * @param array<Node\Attribute|Node\AttributeGroup> $attributes
      */
-    public function addProperty(string $name, $defaultValue = self::DEFAULT_VALUE_NONE, array $attributes = [], array $comments = [], ?string $propertyType = null): void
+    public function addProperty(string $name, $defaultValue = self::DEFAULT_VALUE_NONE, array $attributes = [], array $comments = [], ?string $propertyType = null, ?bool $isPrivate = false): void
     {
         if ($this->propertyExists($name)) {
             // we never overwrite properties
             return;
         }
 
-        $newPropertyBuilder = (new Builder\Property($name))->makePrivate();
+        $newPropertyBuilder = $isPrivate
+            ? (new Builder\Property($name))->makePrivate()
+            : (new Builder\Property($name))->makePublic();
 
         if (null !== $propertyType) {
             $newPropertyBuilder->setType($propertyType);
@@ -520,6 +518,7 @@ final class ClassSourceManipulator
             defaultValue: null,
             attributes: $attributes,
             propertyType: '?'.$typeHint,
+            isPrivate: true,
         );
 
         $this->addGetter(
@@ -599,6 +598,7 @@ final class ClassSourceManipulator
             // add @var that advertises this as a collection of specific objects
             comments: [\sprintf('@var %s<int, %s>', $collectionTypeHint, $typeHint)],
             propertyType: $collectionTypeHint,
+            isPrivate: true,
         );
 
         // logic to avoid re-adding the same ArrayCollection line

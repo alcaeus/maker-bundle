@@ -12,7 +12,7 @@ class User
     #[ORM\Column()]
     private ?int $id = null;
 
-    private $fooProp;
+    public $fooProp;
 
     public function getId(): ?int
     {

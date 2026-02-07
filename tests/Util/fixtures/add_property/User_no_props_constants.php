@@ -14,7 +14,7 @@ class User
      */
     const BAR = 'bar';
 
-    private $fooProp;
+    public $fooProp;
 
     /**
      * @return string

@@ -13,7 +13,7 @@ class User
      * @var string
      * @internal
      */
-    private $fooProp;
+    public $fooProp;
 
     public function hello()
     {

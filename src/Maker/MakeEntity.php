@@ -174,6 +174,7 @@ final class MakeEntity extends AbstractMaker implements InputAwareMakerInterface
         $overwrite = $input->getOption('overwrite');
 
         // the regenerate option has entirely custom behavior
+        // TODO: this should be deprecated
         if ($input->getOption('regenerate')) {
             $this->regenerateEntities($input->getArgument('name'), $overwrite, $generator);
             $this->writeSuccessMessage($io);
